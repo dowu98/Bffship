@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Unser Wohnungs-Körbchen · Einfach gut statt Schnickschnack</title>
+  <style>
+    /* ==========================================================================
+       COZY KAWAII / SOFT-ANIME DESIGN-TOKENS (100% OFFLINE, RUHIG & REDUZIERT)
+       Warmes Milchcreme, Matcha-Grün, zartes Sakura-Rosa & Himmelblau – kein Neon!
+       ========================================================================== */
+    :root {
+      --bg-cream: #FFF9F2;
+      --bg-dots: #F2E4D8;
+      --bg-card: #FFFFFF;
+      --bg-soft: #FFFDF9;
+      --bg-pill: #F7EFE7;
+
+      /* Warme Kakao-Textfarben statt hartem Schwarz (angenehmer für die Augen) */
+      --ink-main: #4A3A35;
+      --ink-soft: #7C6A63;
+      --ink-muted: #A18F87;
+
+      --line-soft: #EFE1D5;
+      --line-strong: #DFCBB9;
+
+      /* Matcha-Grün: „Passt zu uns“ & Favoriten */
+      --matcha-main: #4F9471;
+      --matcha-deep: #3C7A5B;
+      --matcha-soft: #EBF7F0;
+      --matcha-line: #BCE0CB;
+
+      /* Ramune-Himmelblau: „Preis-Leistung“ */
+      --sky-main: #4F88B0;
+      --sky-deep: #3C6E91;
+      --sky-soft: #ECF5FC;
+      --sky-line: #BDDAF0;
+
+      /* Zartes Sakura-Rosa: Niedliche Highlights & Badges */
+      --sakura-main: #D96B84;
+      --sakura-deep: #BA5069;
+      --sakura-soft: #FFF0F4;
+      --sakura-line: #F7C7D4;
+
+      /* Honig-Pfirsich: Sanfter „Kleiner Haken“ */
+      --peach-text: #9C5A34;
+      --peach-soft: #FFF4E8;
+      --peach-line: #F3D1B3;
+
+      /* Buttercreme-Gelb: Sternchen & kleine Belohnungen */
+      --butter-soft: #FFF8DD;
+      --butter-line: #F2DB8D;
+      --butter-text: #8C6A1F;
+
+      /* Weiche Kawaii-Radien & sanfte Schatten */
+      --r-sm: 14px;
+      --r-md: 20px;
+      --r-lg: 26px;
+      --r-pill: 999px;
+
+      --shadow-card: 0 5px 18px rgba(124, 96, 80, 0.065), 0 1px 3px rgba(124, 96, 80, 0.04);
+      --shadow-fav: 0 8px 24px rgba(79, 148, 113, 0.16);
+      --shadow-sticky: 0 6px 18px rgba(124, 96, 80, 0.06);
+      --shadow-bottom: 0 -6px 22px rgba(124, 96, 80, 0.08);
+
+      /* Abgerundete System-Schriften (komplett offline, auf iOS/macOS/Android weich) */
+      --font-cute: ui-rounded, "Hiragino Maru Gothic ProN", "Quicksand", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--ink-main);
+      font-family: var(--font-cute);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      /* Ganz zartes, ruhiges Pünktchen-Muster im Hintergrund */
+      background-image: radial-gradient(var(--bg-dots) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--sakura-line);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       HEADER MIT KLEINEM WOLKEN-MASKOTTCHEN & RUHIGEM MOTTO
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF6 100%);
+      border-bottom: 2px solid var(--line-soft);
+      padding: 16px 16px 14px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mascot-bubble {
+      flex-shrink: 0;
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      background: var(--sakura-soft);
+      border: 2px solid var(--sakura-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--sakura-line);
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .header-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .motto-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sakura-deep);
+      background: var(--sakura-soft);
+      border: 1.5px solid var(--sakura-line);
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+    }
+
+    .offline-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--matcha-deep);
+      background: var(--matcha-soft);
+      border: 1.5px solid var(--matcha-line);
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    .app-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink-main);
+      line-height: 1.25;
+    }
+
+    .app-subtitle {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .cozy-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .cozy-pill {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--bg-soft);
+      border: 1.5px solid var(--line-soft);
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       STICKY TOP-TABS (WEICHE SQUISHY-BUTTONS)
+       ========================================================================== */
+    .nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 249, 242, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line-soft);
+      box-shadow: var(--shadow-sticky);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      border: 2px solid var(--line-soft);
+      border-bottom-width: 4px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--line-strong);
+      color: var(--ink-main);
+    }
+
+    .nav-tab:active {
+      transform: translateY(2px);
+    }
+
+    .nav-tab.active {
+      background: var(--matcha-main);
+      border-color: var(--matcha-deep);
+      color: #FFFFFF;
+    }
+
+    .nav-tab-cart.active {
+      background: var(--sakura-main);
+      border-color: var(--sakura-deep);
+      color: #FFFFFF;
+    }
+
+    .tab-heart {
+      font-size: 0.78rem;
+      line-height: 1;
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--sakura-soft);
+      color: var(--sakura-deep);
+    }
+
+    .nav-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       HAUPTBEREICH & RUHIGE FILTER-/SORTIERLEISTE
+       ========================================================================== */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    .category-banner {
+      background: var(--bg-card);
+      border: 2px solid var(--line-soft);
+      border-radius: var(--r-lg);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cat-mascot-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--butter-soft);
+      border: 2px solid var(--butter-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .category-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      line-height: 1.25;
+    }
+
+    .category-sub {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 2px solid var(--line-soft);
+      border-radius: var(--r-md);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .pill-btn {
+      padding: 7px 13px;
+      min-height: 36px;
+      border-radius: var(--r-pill);
+      font-size: 0.83rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--ink-soft);
+      border: 1.5px solid var(--line-soft);
+      border-bottom-width: 3px;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink-main);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+    }
+
+    .pill-btn.active {
+      background: var(--matcha-soft);
+      color: var(--matcha-deep);
+      border-color: var(--matcha-line);
+    }
+
+    .pill-btn.active-sky {
+      background: var(--sky-soft);
+      color: var(--sky-deep);
+      border-color: var(--sky-line);
+    }
+
+    .pill-btn.active-sakura {
+      background: var(--sakura-soft);
+      color: var(--sakura-deep);
+      border-color: var(--sakura-line);
+    }
+
+    /* ==========================================================================
+       PRODUKT-GRID & NIEDLICH-REDUZIERTE KARTEN
+       ========================================================================== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 2px solid var(--line-soft);
+      border-bottom-width: 4px;
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .product-card.is-favorite {
+      border-color: var(--matcha-main);
+      box-shadow: var(--shadow-fav);
+      background: linear-gradient(180deg, #F7FCF9 0%, #FFFFFF 32%);
+    }
+
+    /* Karten-Kopf: Niedliches Tag, Name, Preis-Schildchen */
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      background: var(--bg-pill);
+      color: var(--ink-main);
+      border: 1.5px solid var(--line-soft);
+    }
+
+    .tag-pill.tag-highlight {
+      background: var(--butter-soft);
+      color: var(--butter-text);
+      border-color: var(--butter-line);
+    }
+
+    .subcat-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--sakura-soft);
+      color: var(--sakura-deep);
+      border: 1.5px solid var(--sakura-line);
+    }
+
+    .fav-chip {
+      margin-left: auto;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--matcha-main);
+      color: #FFFFFF;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--ink-main);
+    }
+
+    .price-box {
+      text-align: right;
+      flex-shrink: 0;
+      background: var(--bg-cream);
+      border: 2px solid var(--line-soft);
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+    }
+
+    .price-main {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .price-note {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      max-width: 140px;
+      line-height: 1.2;
+    }
+
+    /* Zwei knuffige Score-Badges (0–100) */
+    .scores-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .score-tile {
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .score-tile.score-match {
+      background: var(--matcha-soft);
+      border: 1.5px solid var(--matcha-line);
+    }
+
+    .score-tile.score-value {
+      background: var(--sky-soft);
+      border: 1.5px solid var(--sky-line);
+    }
+
+    .score-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .score-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .score-match .score-label {
+      color: var(--matcha-deep);
+    }
+
+    .score-value .score-label {
+      color: var(--sky-deep);
+    }
+
+    .score-num {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-match .score-num {
+      color: var(--matcha-deep);
+    }
+
+    .score-value .score-num {
+      color: var(--sky-deep);
+    }
+
+    .score-max {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+
+    .score-mini-track {
+      height: 7px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+    }
+
+    .score-mini-fill {
+      height: 100%;
+      border-radius: var(--r-pill);
+    }
+
+    .score-match .score-mini-fill {
+      background: var(--matcha-main);
+    }
+
+    .score-value .score-mini-fill {
+      background: var(--sky-main);
+    }
+
+    /* Visuelle Detail-Balken (1–10) – rund & weich */
+    .metrics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 13px;
+      background: var(--bg-soft);
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--line-soft);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .metric-name {
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .metric-val {
+      font-weight: 800;
+      color: var(--ink-main);
+      font-size: 0.81rem;
+    }
+
+    .metric-track {
+      height: 8px;
+      background: #EFE6DC;
+      border-radius: var(--r-pill);
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, #6EB891 0%, var(--matcha-main) 100%);
+      transition: width 0.3s ease;
+    }
+
+    .metric-fill.mid {
+      background: linear-gradient(90deg, #86B7D9 0%, var(--sky-main) 100%);
+    }
+
+    .metric-fill.low {
+      background: linear-gradient(90deg, #E8B088 0%, #D48A5C 100%);
+    }
+
+    /* Pros & Sanfter Haken */
+    .pros-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pros-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-main);
+      line-height: 1.42;
+      font-weight: 500;
+    }
+
+    .pro-icon {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      line-height: 1.42;
+    }
+
+    .con-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: var(--r-sm);
+      background: var(--peach-soft);
+      border: 1.5px solid var(--peach-line);
+      color: var(--peach-text);
+      font-size: 0.86rem;
+      line-height: 1.42;
+    }
+
+    .con-label {
+      font-weight: 800;
+    }
+
+    /* Aufklappbare Details (ruhig versteckt bis man sie braucht) */
+    .details-wrap {
+      border-top: 2px dotted var(--line-soft);
+      padding-top: 10px;
+    }
+
+    .details-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--bg-cream);
+      border: 1.5px solid var(--line-soft);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .details-toggle:hover {
+      background: var(--bg-pill);
+      color: var(--ink-main);
+    }
+
+    .details-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.78rem;
+    }
+
+    .details-toggle[aria-expanded="true"] .details-chevron {
+      transform: rotate(180deg);
+    }
+
+    .details-body {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 13px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--line-soft);
+      border-radius: var(--r-sm);
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+
+    .details-body.open {
+      display: block;
+    }
+
+    /* Squishy Favoriten-Button */
+    .card-footer {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .fav-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: var(--r-md);
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-cream);
+      color: var(--ink-main);
+      border: 2px solid var(--line-strong);
+      border-bottom-width: 4px;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .fav-btn:hover {
+      border-color: var(--matcha-main);
+      background: var(--matcha-soft);
+      color: var(--matcha-deep);
+    }
+
+    .fav-btn:active {
+      transform: translateY(2px);
+    }
+
+    .fav-btn.selected {
+      background: var(--matcha-main);
+      border-color: var(--matcha-deep);
+      color: #FFFFFF;
+    }
+
+    .fav-btn.selected:hover {
+      background: var(--matcha-deep);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       ALLGEMEINE SQUISHY-BUTTONS
+       ========================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      background: var(--sakura-main);
+      border: 2px solid var(--sakura-deep);
+      border-bottom-width: 4px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--sakura-deep);
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      background: var(--bg-cream);
+      border: 2px solid var(--line-strong);
+      border-bottom-width: 3px;
+      color: var(--ink-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-pill);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(1px);
+    }
+
+    /* ==========================================================================
+       TAB "UNSER KÖRBCHEN & FAZIT" (MIT REAGIERENDEM MASKOTTCHEN)
+       ========================================================================== */
+    .summary-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF7FA 100%);
+      border: 2px solid var(--sakura-line);
+      border-bottom-width: 4px;
+      border-radius: var(--r-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .summary-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .summary-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .summary-buddy {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 24px;
+      background: var(--butter-soft);
+      border: 2px solid var(--butter-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--butter-line);
+    }
+
+    .budget-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--sakura-deep);
+    }
+
+    .budget-total {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .budget-cheer {
+      font-size: 0.88rem;
+      color: var(--matcha-deep);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .reset-confirm-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--peach-soft);
+      border: 1.5px solid var(--peach-line);
+      border-radius: var(--r-pill);
+      font-size: 0.82rem;
+      color: var(--peach-text);
+      font-weight: 700;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border: 2px solid var(--line-soft);
+      border-bottom-width: 4px;
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px dotted var(--line-soft);
+    }
+
+    .summary-cat-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+    }
+
+    .status-badge.done {
+      background: var(--matcha-soft);
+      color: var(--matcha-deep);
+      border: 1.5px solid var(--matcha-line);
+    }
+
+    .status-badge.open {
+      background: var(--bg-pill);
+      color: var(--ink-muted);
+      border: 1.5px solid var(--line-soft);
+    }
+
+    .summary-picked-box {
+      background: var(--matcha-soft);
+      border: 1.5px solid var(--matcha-line);
+      border-radius: var(--r-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-picked-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .summary-picked-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink-main);
+    }
+
+    .summary-picked-price {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--matcha-deep);
+      white-space: nowrap;
+    }
+
+    .summary-picked-meta {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-empty-box {
+      background: var(--bg-soft);
+      border: 2px dashed var(--line-strong);
+      border-radius: var(--r-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .note-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .note-saved-hint {
+      font-size: 0.74rem;
+      color: var(--matcha-deep);
+      font-weight: 800;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .note-saved-hint.visible {
+      opacity: 1;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      padding: 10px 13px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--line-soft);
+      background: var(--bg-soft);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--ink-main);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .note-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--sakura-line);
+      outline: none;
+    }
+
+    .card-mini-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .link-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--matcha-deep);
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--matcha-line);
+    }
+
+    .link-btn:hover {
+      background: #FFFFFF;
+    }
+
+    .link-btn-danger {
+      color: var(--peach-text);
+      border-color: var(--peach-line);
+    }
+
+    /* ==========================================================================
+       STICKY MINI-LEISTE UNTEN (KÖRBCHEN-BAR)
+       ========================================================================== */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 2px solid var(--line-soft);
+      box-shadow: var(--shadow-bottom);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bottom-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .bottom-status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .progress-stamps {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .p-stamp {
+      font-size: 0.88rem;
+      line-height: 1;
+      opacity: 0.32;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .p-stamp.filled {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .bottom-budget {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .bottom-cta {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: var(--r-pill);
+      background: var(--sakura-main);
+      border: 2px solid var(--sakura-deep);
+      border-bottom-width: 4px;
+      color: #FFFFFF;
+      font-size: 0.87rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+
+    .bottom-cta:hover {
+      background: var(--sakura-deep);
+    }
+
+    .bottom-cta:active {
+      transform: translateY(2px);
+    }
+
+    /* ==========================================================================
+       TOAST & KLEINE DOPAMIN-STERNCHEN (RESPEKTIERT REDUCED MOTION)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-main);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(74, 58, 53, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sparkle-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      font-size: 1.15rem;
+      animation: sparkleFly 0.72s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-bubble { animation: none; }
+      .sparkle-pop { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER: NIEDLICHES WOLKEN-MASKOTTCHEN & HERZLICHES MOTTO
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-hero">
+        <!-- Selbstgezeichnetes Offline-SVG-Maskottchen (Kleines Wolken-Wesen) -->
+        <div class="mascot-bubble" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 46H47C53.075 46 58 41.075 58 35C58 29.45 53.88 24.87 48.53 24.11C46.78 17.71 40.94 13 34 13C26.47 13 20.23 18.54 19.16 25.77C13.43 26.64 9 31.59 9 37.55C9 42.22 13.03 46 18 46Z" fill="#FFFFFF" stroke="#4A3A35" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Niedliche Augen -->
+            <circle cx="26.5" cy="32.5" r="2.6" fill="#4A3A35"/>
+            <circle cx="40.5" cy="32.5" r="2.6" fill="#4A3A35"/>
+            <circle cx="25.7" cy="31.6" r="0.9" fill="#FFFFFF"/>
+            <circle cx="39.7" cy="31.6" r="0.9" fill="#FFFFFF"/>
+            <!-- Rosa Bäckchen -->
+            <ellipse cx="21.5" cy="36.2" rx="3.2" ry="1.9" fill="#F8A8BC"/>
+            <ellipse cx="45.5" cy="36.2" rx="3.2" ry="1.9" fill="#F8A8BC"/>
+            <!-- Kleines Lächeln -->
+            <path d="M30.5 35.2C31.5 37.2 35.5 37.2 36.5 35.2" stroke="#4A3A35" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Kleines Blatt oben als Matcha-Akzent -->
+            <path d="M34 13C34 8.5 38.5 6.5 41.5 8.5C40 12 36.8 13.5 34 13Z" fill="#77BE98" stroke="#4A3A35" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="header-copy">
+          <div class="header-eyebrow-row">
+            <span class="motto-tag">🌸 Unser Motto</span>
+            <span class="offline-tag">☁️ Offline &amp; automatisch gemerkt</span>
+          </div>
+          <h1 class="app-title">„Basics sauber lösen statt Fancy-Gimmicks“</h1>
+          <p class="app-subtitle">Ganz entspannt zusammen aussuchen – Schritt für Schritt, ohne Kopfzerbrechen.</p>
+        </div>
+      </div>
+
+      <div class="cozy-pills" aria-label="Was uns wichtig ist">
+        <span class="cozy-pill">🏠 72 m² unterm Dach</span>
+        <span class="cozy-pill">🤧 Milben-Ruhe (H13 / 0,3 µm reicht)</span>
+        <span class="cozy-pill">🪵 Laminat, Fliesen &amp; Wollteppich</span>
+        <span class="cozy-pill">📐 Rückenfreundlich &amp; Dachschrägen</span>
+        <span class="cozy-pill">🌿 Langlebig &amp; ohne WLAN-Zwang</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       STICKY TOP-TABS NAVIGATION
+       ======================================================================== -->
+  <nav class="nav-sticky" aria-label="Kategorien">
+    <div class="nav-inner" id="navTabs"></div>
+  </nav>
+
+  <!-- ========================================================================
+       HAUPTBEREICH (WIRD DYNAMISCH GERENDERT)
+       ======================================================================== -->
+  <main class="main-wrap" id="mainContent" aria-live="polite"></main>
+
+  <!-- ========================================================================
+       STICKY MINI-LEISTE UNTEN (KÖRBCHEN-FORTSCHRITT)
+       ======================================================================== -->
+  <div class="bottom-bar" role="region" aria-label="Körbchen-Übersicht">
+    <div class="bottom-inner">
+      <div class="bottom-info" id="bottomSummaryTrigger" title="Zum Körbchen springen">
+        <div class="bottom-status-row">
+          <span class="progress-stamps" id="bottomStamps" aria-hidden="true"></span>
+          <span id="bottomCountText" class="tabular">0 von 4 im Körbchen</span>
+        </div>
+        <div class="bottom-budget tabular" id="bottomBudgetText">Zusammen: 0 €</div>
+      </div>
+      <button type="button" class="bottom-cta" id="bottomJumpBtn">
+        🛍️ Unser Körbchen →
+      </button>
+    </div>
+  </div>
+
+  <!-- Sanfte Rückmeldung (kein alert) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. EXAKTE PRODUKTDATEN (100% ORIGINALDATEN, FREUNDLICH PRÄSENTIERT)
+         ====================================================================== */
+      const CATEGORIES = [
+        {
+          id: 'luftreiniger',
+          icon: '🌬️',
+          shortLabel: 'Luftreiniger (2×)',
+          title: 'Frische Luft für Schlaf- & Wohnzimmer (2×)',
+          subtitle: 'Alle Preise sind direkt fürs Doppelpack (2 gleiche Geräte) – komplett ohne WLAN-Gedöns.'
+        },
+        {
+          id: 'wischmopps',
+          icon: '🫧',
+          shortLabel: 'Wischmopps',
+          title: 'Wischmopps für Laminat & Fliesen',
+          subtitle: 'Aufrecht wischen ohne Rückenschmerzen, guter Druck auf Fliesen und blitzschnell weggeräumt.',
+          subcategories: ['Alle', 'Sprüher im Stiel', 'Zweikammer', 'Einkammer / Auspress']
+        },
+        {
+          id: 'staubsauger',
+          icon: '🧹',
+          shortLabel: 'Akku-Staubsauger',
+          title: 'Akku-Staubsauger für Teppich & Dachschrägen',
+          subtitle: 'Für Laminat, Fliesen, großen Wollteppich, Sofa & Matratze – H13 reicht völlig, Gewicht ist egal.'
+        },
+        {
+          id: 'ventilatoren',
+          icon: '🎐',
+          shortLabel: 'Ventilatoren',
+          title: 'Sommer-Ventilatoren (leise & schick)',
+          subtitle: 'Mit Kabel, federleicht zum Umstellen, im Winter klein verstaubar – für kühle Dachgeschoss-Nächte.'
+        }
+      ];
+
+      const BASE_PRODUCTS = {
+        luftreiniger: [
+          {
+            id: 'lr-coway-mighty',
+            name: 'Coway Airmega Mighty (AP-1512HH)',
+            tag: 'Top-Allrounder',
+            highlightTag: true,
+            priceMain: '320 €',
+            priceNote: 'für 2 Stk., je ~160 €',
+            priceValue: 320,
+            matchScore: 94,
+            valueScore: 94,
+            metrics: [
+              { label: 'Allergie & Power', value: 9.5 },
+              { label: 'Schlafzimmer-Ruhe', value: 9.0 },
+              { label: 'Folgekosten', value: 8.5 },
+              { label: 'Design/Farbwahl', value: 9.0 }
+            ],
+            pros: [
+              'GreenHEPA + abschaltbarer Ionisator (bis 421 m³/h)',
+              'Sehr leise ab 24,4 dB + Eco-Stopp',
+              'In Weiß, Schwarz & Beige erhältlich, kein WLAN'
+            ],
+            con: 'Aktivkohle-Matte alle 6 Mon. tauschen (Jahres-Set ca. 55 €/Gerät)',
+            details: 'Doppelt allergikerzertifiziert (ECARF & BAF). Seit ~10 Jahren unverändert am Markt = extrem sichere Ersatzteilversorgung.'
+          },
+          {
+            id: 'lr-winix-zero',
+            name: 'Winix Zero (AZBU330-HWE)',
+            tag: 'Preis-Leistungs-Sieger',
+            highlightTag: true,
+            priceMain: '308 €',
+            priceNote: 'für 2 Stk., ca. 298–318 €',
+            priceValue: 308,
+            matchScore: 92,
+            valueScore: 96,
+            metrics: [
+              { label: 'Allergie & Power', value: 9.0 },
+              { label: 'Schlafzimmer-Ruhe', value: 8.0 },
+              { label: 'Folgekosten', value: 9.5 },
+              { label: 'Design/Farbwahl', value: 8.0 }
+            ],
+            pros: [
+              'HEPA + PlasmaWave-Ionisierung (390 m³/h)',
+              'Lichtsensor schaltet nachts automatisch leise',
+              'Günstige Filter (40–60 €/Jahr, Drittanbieter noch günstiger)'
+            ],
+            con: 'Mit 27,4 dB minimal hörbarer als Coway',
+            details: 'Komplett ohne WLAN/App. Waschbarer Vorfilter, ECARF-zertifiziert, schlichtes weiß-graues Gehäuse (60 × 38 × 20,8 cm).'
+          },
+          {
+            id: 'lr-coway-150',
+            name: 'Coway Airmega 150 (AP-1019C)',
+            tag: 'Ultra-Flach & Leise',
+            highlightTag: false,
+            priceMain: '300 €',
+            priceNote: 'für 2 Stk., je ~150 €',
+            priceValue: 300,
+            matchScore: 82,
+            valueScore: 84,
+            metrics: [
+              { label: 'Allergie & Power', value: 7.5 },
+              { label: 'Schlafzimmer-Ruhe', value: 9.5 },
+              { label: 'Folgekosten', value: 8.5 },
+              { label: 'Design/Farbwahl', value: 9.0 }
+            ],
+            pros: [
+              'Extrem flach (nur 16,5 cm tief) & 20 dB Schlafmodus',
+              'Kein WLAN, schicke Farben (Weiß, Grün, Marineblau)',
+              'Günstiges Jahres-Filterset (~50 €/Gerät)'
+            ],
+            con: 'Kein Ionisator & mit 281 m³/h spürbar schwächer fürs Wohnzimmer',
+            details: 'Für nur 20 € Aufpreis im Doppelpack bietet der Airmega Mighty rund 50 % mehr Leistung plus Ionisierung.'
+          }
+        ],
+
+        wischmopps: [
+          {
+            id: 'wm-greenspeed',
+            subcategory: 'Sprüher im Stiel',
+            name: 'Greenspeed Sprenkler Paket',
+            tag: 'Preis-Leistungs- & Profi-Tipp',
+            highlightTag: true,
+            priceMain: '31 €',
+            priceNote: 'ca. 25–37 €',
+            priceValue: 31,
+            matchScore: 94,
+            valueScore: 97,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 10 },
+              { label: 'Kraftübertragung', value: 9.5 },
+              { label: 'Handling/Ohne Eimer', value: 10 },
+              { label: 'Wartung', value: 8.5 }
+            ],
+            pros: [
+              '500-ml-Wassertank direkt IM Stiel (kein Eimer schleppen)',
+              '145 cm Profi-Stiel = komplett aufrecht wischen',
+              'Sehr wendig unter Dachschrägen, direkter Druck auf Fliesen'
+            ],
+            con: '2–3 Ersatz-Klettmopps direkt mitbestellen (für Bad/Wohnraum getrennt)',
+            details: 'Gebäudereinigungs-Prinzip für Zuhause. Dosiert per Knopfdruck perfekt für empfindliches Laminat.'
+          },
+          {
+            id: 'wm-leifheit-spray',
+            subcategory: 'Sprüher im Stiel',
+            name: 'Leifheit Easy Spray XL',
+            tag: 'Bester Alltags-Sprühwischer',
+            highlightTag: false,
+            priceMain: '34 €',
+            priceNote: '',
+            priceValue: 34,
+            matchScore: 88,
+            valueScore: 92,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 8.5 },
+              { label: 'Kraftübertragung', value: 9.0 },
+              { label: 'Handling/Ohne Eimer', value: 9.5 },
+              { label: 'Wartung', value: 9.5 }
+            ],
+            pros: [
+              '42 cm Wischbreite + robustes Metall-Drehgelenk',
+              '650-ml-Tank frei befüllbar (kein Spezialreiniger nötig)',
+              'Bezug bei 60 °C waschbar, Ersatz überall erhältlich'
+            ],
+            con: 'Gesamtlänge 130 cm (etwas kürzer als Profi-Stiele)',
+            details: 'Sehr unkomplizierter Haushalts-Klassiker ohne Eimer.'
+          },
+          {
+            id: 'wm-vileda-inox',
+            subcategory: 'Sprüher im Stiel',
+            name: 'Vileda SprayPro Inox Express',
+            tag: 'Unkaputtbar (Edelstahl)',
+            highlightTag: false,
+            priceMain: '95 €',
+            priceNote: 'ca. 91–116 €',
+            priceValue: 95,
+            matchScore: 90,
+            valueScore: 74,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 10 },
+              { label: 'Kraftübertragung', value: 10 },
+              { label: 'Handling/Ohne Eimer', value: 10 },
+              { label: 'Wartung', value: 9.0 }
+            ],
+            pros: [
+              'Tank direkt im massiven 145-cm-Edelstahlstiel',
+              'Profi-Verarbeitung für jahrzehntelange Haltbarkeit',
+              'Top Kraftübertragung auf Fliesen & Fugen'
+            ],
+            con: 'Dreimal so teuer wie der Greenspeed bei gleichem Prinzip',
+            details: 'Lohnt sich nur, wenn du unbedingt Edelstahl-Profi-Hardware fürs Leben willst.'
+          },
+          {
+            id: 'wm-vileda-h2pro-flat',
+            subcategory: 'Zweikammer',
+            name: 'Vileda H2PrO Flat Mop System',
+            tag: 'Kompaktestes 2-Kammer-System',
+            highlightTag: false,
+            priceMain: '36 €',
+            priceNote: 'ca. 33–40 €',
+            priceValue: 36,
+            matchScore: 86,
+            valueScore: 90,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 8.5 },
+              { label: 'Kraftübertragung', value: 9.0 },
+              { label: 'Handling/Kompaktheit', value: 8.5 },
+              { label: 'Wartung', value: 9.5 }
+            ],
+            pros: [
+              '100 % Trennung von Frisch- (1,2 l) & Schmutzwasser',
+              'Flachwischer mit gutem Druck & 132 cm Stiel',
+              'Sehr günstige Ersatzbezüge (ab ~6 €)'
+            ],
+            con: 'Auf Laminat 1–2× extra abstreifen, kleiner Tank ggf. 1× nachfüllen',
+            details: 'Deutlich kompakter als große 6-l-Eimer, Einhand-Magnetklappung ohne Bücken.'
+          },
+          {
+            id: 'wm-vileda-h2pro-spin',
+            subcategory: 'Zweikammer',
+            name: 'Vileda H2PrO Spin Mop System',
+            tag: 'Trockene Schleuder',
+            highlightTag: false,
+            priceMain: '37 €',
+            priceNote: 'ca. 35–40 €',
+            priceValue: 37,
+            matchScore: 76,
+            valueScore: 80,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 6.5 },
+              { label: 'Kraftübertragung', value: 7.0 },
+              { label: 'Handling/Kompaktheit', value: 7.0 },
+              { label: 'Wartung', value: 9.0 }
+            ],
+            pros: [
+              '100 % Wassertrennung mit großem 6-l-Tank',
+              'Fußpedal-Schleuder macht Mopp ideal trocken für Laminat',
+              'Kein Bücken beim Auswringen'
+            ],
+            con: 'Mit max. 123 cm Stiellänge für größere Personen zu kurz + klobiger Eimer',
+            details: 'Dreieck-Mopp überträgt weniger Schrubb-Druck als ein Flachwischer.'
+          },
+          {
+            id: 'wm-leifheit-cleantwist',
+            subcategory: 'Einkammer / Auspress',
+            name: 'Leifheit Clean Twist M Ergo',
+            tag: 'Ergonomie-Benchmark (mit Eimer)',
+            highlightTag: true,
+            priceMain: '49 €',
+            priceNote: '',
+            priceValue: 49,
+            matchScore: 91,
+            valueScore: 87,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 10 },
+              { label: 'Kraftübertragung', value: 9.5 },
+              { label: 'Handling/Kompaktheit', value: 7.5 },
+              { label: 'Wartung', value: 9.5 }
+            ],
+            pros: [
+              '140 cm Teleskopstiel + Flachwischer mit voller Kraftübertragung',
+              'Stiel-Schleuder: nur ~10 ml Restwasser (perfekt für Laminat)',
+              'Testsieger-Verarbeitung, kein Bücken'
+            ],
+            con: 'Klassischer 6-l-Eimer (muss gefüllt & getragen werden, keine 2. Kammer)',
+            details: 'Beste Wahl, falls doch ein Eimer-System gewollt ist.'
+          },
+          {
+            id: 'wm-leifheit-picobello',
+            subcategory: 'Einkammer / Auspress',
+            name: 'Leifheit Picobello Plus XL',
+            tag: 'Minimalist ohne Sprühdüse',
+            highlightTag: false,
+            priceMain: '23 €',
+            priceNote: 'ca. 19–26 €',
+            priceValue: 23,
+            matchScore: 83,
+            valueScore: 93,
+            metrics: [
+              { label: 'Ergonomie (Stiel)', value: 9.5 },
+              { label: 'Kraftübertragung', value: 8.5 },
+              { label: 'Handling/Ohne Eimer', value: 9.5 },
+              { label: 'Wartung', value: 8.0 }
+            ],
+            pros: [
+              '140 cm langer Stiel + Auspress-Hebel direkt am Stiel',
+              'Funktioniert unter Wasserhahn/Dusche komplett ohne Eimer',
+              'Extrem günstig, keine Sprühdüse die verstopfen kann'
+            ],
+            con: 'Bezug laut Hersteller nur bis 40 °C waschbar',
+            details: 'Maximal simples, mechanisches System ohne Technik-Schnickschnack.'
+          }
+        ],
+
+        staubsauger: [
+          {
+            id: 'ss-dreame-z30',
+            name: 'Dreame Z30',
+            tag: 'Preis-Leistungs-Sieger (All-Inclusive)',
+            highlightTag: true,
+            priceMain: '279 €',
+            priceNote: '',
+            priceValue: 279,
+            matchScore: 93,
+            valueScore: 98,
+            metrics: [
+              { label: 'Basics & Power', value: 9.5 },
+              { label: 'Wollteppich & Polster', value: 9.5 },
+              { label: 'Dachschrägen', value: 9.0 },
+              { label: 'Folgekosten (0 €)', value: 10 }
+            ],
+            pros: [
+              'Brutale 310 AW + bis 90 Min. Laufzeit ohne Folgekosten',
+              'Beide beleuchteten Düsen (Softrolle für Laminat/Wollteppich + Multi) + Mini-Polsterbürste',
+              'Knickgelenk-Adapter für Dachschrägen schon im Karton!'
+            ],
+            con: 'Knick-Adapter sitzt etwas lockerer als ein festes Knickrohr',
+            details: 'Bietet Dyson-V15-Niveau zum fast halben Preis ohne teures Pflicht-Zubehör nachzukaufen. (Filtert sogar H14 – netter Bonus, aber entscheidend ist das unschlagbare Komplettpaket.)'
+          },
+          {
+            id: 'ss-dyson-v15',
+            name: 'Dyson V15 Detect Absolute',
+            tag: 'Benchmark bei Sensorik & Laser',
+            highlightTag: false,
+            priceMain: '479 €',
+            priceNote: '529 € inkl. Flex-Set',
+            priceValue: 479,
+            matchScore: 91,
+            valueScore: 76,
+            metrics: [
+              { label: 'Basics & Power', value: 9.5 },
+              { label: 'Wollteppich & Polster', value: 10 },
+              { label: 'Dachschrägen', value: 8.5 },
+              { label: 'Folgekosten (0 €)', value: 9.5 }
+            ],
+            pros: [
+              '240 AW + großer 0,77-l-Behälter + waschbarer Filter (0 € Folgekosten)',
+              'Grüner Laser (Fluffy Optic) macht feinsten Hausstaub sichtbar',
+              'Top für Wollteppich (hohe Saugkraft + weiche Fluffy-Walze) & Top-Verarbeitung'
+            ],
+            con: 'Rund 200 € teurer als Dreame, Abzug muss gedrückt bleiben, Flex-Adapter kostet 35 € extra',
+            details: 'Bewährtes Premium-Gerät mit starker Ersatzteil-Verfügbarkeit. (Hinweis: Der 222-€-V8 Absolute hat mit 115 AW & ~25 Min. Reallaufzeit zu wenig Reserve für großen Wollteppich + 72 m².)'
+          },
+          {
+            id: 'ss-bosch-10',
+            name: 'Bosch Unlimited 10',
+            tag: 'Purist ohne App & festes Knickrohr',
+            highlightTag: true,
+            priceMain: '449 €',
+            priceNote: 'ca. 424–499 €',
+            priceValue: 449,
+            matchScore: 90,
+            valueScore: 84,
+            metrics: [
+              { label: 'Basics & Power', value: 9.0 },
+              { label: 'Wollteppich & Polster', value: 9.0 },
+              { label: 'Dachschrägen', value: 10 },
+              { label: 'Folgekosten (0 €)', value: 10 }
+            ],
+            pros: [
+              'Fest verbautes Knickrohr (10/10 für Dachschrägen) + komplett ohne App',
+              'Cleverer Kompressionsschieber für staubarmes Leeren OHNE Beutel',
+              'Standard-18V-Wechselakku (Power-For-All) + 10 Jahre Motorgarantie'
+            ],
+            con: 'Staubbehälter mit 0,4 l kleiner als bei Dyson V15',
+            details: 'Extrem durchdachte Basics, langlebiges Akku-Ökosystem, null Folgekosten.'
+          },
+          {
+            id: 'ss-shark-powerdetect',
+            name: 'Shark PowerDetect Clean & Empty (IP3251EUT)',
+            tag: 'Komfort mit Absaugstation',
+            highlightTag: false,
+            priceMain: '333 €',
+            priceNote: '',
+            priceValue: 333,
+            matchScore: 88,
+            valueScore: 88,
+            metrics: [
+              { label: 'Basics & Power', value: 9.0 },
+              { label: 'Wollteppich & Polster', value: 9.5 },
+              { label: 'Dachschrägen', value: 8.0 },
+              { label: 'Folgekosten', value: 7.0 }
+            ],
+            pros: [
+              'Autom. Absaugstation (null Staubwolke beim Entleeren)',
+              'DuoClean-Doppelbürste (Hartboden & Teppich) + Polsterdüse, 70 Min.',
+              'Fairer Black-Friday-Preis'
+            ],
+            con: 'Laufende Folgekosten für Stations-Beutel + extra Stellfläche nötig',
+            details: 'Super für Allergiker gegen Staubkontakt, widerspricht aber etwas dem „keine Nachkauf-Gadgets“-Prinzip.'
+          },
+          {
+            id: 'ss-samsung-bespoke',
+            name: 'Samsung Bespoke Jet Plus CompleteClean',
+            tag: 'Design-Station (Teuer)',
+            highlightTag: false,
+            priceMain: '499 €',
+            priceNote: '',
+            priceValue: 499,
+            matchScore: 82,
+            valueScore: 70,
+            metrics: [
+              { label: 'Basics & Power', value: 8.5 },
+              { label: 'Wollteppich & Polster', value: 8.5 },
+              { label: 'Dachschrägen', value: 7.0 },
+              { label: 'Folgekosten', value: 7.0 }
+            ],
+            pros: [
+              'Schicke All-in-One Clean Station (hygienisches Entleeren)',
+              '210 W Saugleistung + Teleskoprohr',
+              'Gute Verarbeitungsqualität'
+            ],
+            con: 'Teuer, laufende Beutel-Kosten und kein Knickrohr für Dachschrägen',
+            details: 'Optisch schick, aber bei Preis-Leistung & Basics klar hinter Dreame, Bosch und Dyson.'
+          }
+        ],
+
+        ventilatoren: [
+          {
+            id: 'vt-duux-whisper-flex-2',
+            name: 'Duux Whisper Flex 2 (DXCF81 – ohne WLAN)',
+            tag: 'Gesamtsieger (Leise & Zerlegbar)',
+            highlightTag: true,
+            priceMain: '160 €',
+            priceNote: '',
+            priceValue: 160,
+            matchScore: 95,
+            valueScore: 91,
+            metrics: [
+              { label: 'Ruhe (Schlafzimmer)', value: 10 },
+              { label: 'Leicht & Verstaubar', value: 8.5 },
+              { label: 'Luft-Power (3D)', value: 10 },
+              { label: 'Design', value: 9.5 }
+            ],
+            pros: [
+              'Unglaubliche 13 dB (praktisch lautlos) + echte 3D-Oszillation (1.750 m³/h)',
+              '4,2 kg leicht, modular als Tisch- (54 cm) oder Standgerät (92 cm)',
+              'Im Herbst flach zerlegbar & komplett ohne WLAN (Version DXCF81)'
+            ],
+            con: 'Kostet ca. 30–40 € mehr als reine Tischgeräte',
+            details: 'Wichtig beim Kauf: gezielt die WLAN-freie Variante DXCF81 wählen.'
+          },
+          {
+            id: 'vt-meaco-sefte-10',
+            name: 'MeacoFan Sefte 10 Tischventilator',
+            tag: 'Preis-Leistungs- & Kompakt-Sieger',
+            highlightTag: true,
+            priceMain: '122 €',
+            priceNote: 'ca. 114–130 €',
+            priceValue: 122,
+            matchScore: 93,
+            valueScore: 96,
+            metrics: [
+              { label: 'Ruhe (Schlafzimmer)', value: 9.0 },
+              { label: 'Leicht & Verstaubar', value: 9.5 },
+              { label: 'Luft-Power (3D)', value: 9.5 },
+              { label: 'Design', value: 8.5 }
+            ],
+            pros: [
+              'Nur 3,0 kg schwer & 43 cm kompakt – blitzschnell umgestellt & verstaut',
+              'Starke 1.150 m³/h mit 3D-Oszillation bei leisen 25 dB',
+              'Temperatur-Eco-Modus regelt bei Dachgeschoss-Hitze automatisch mit'
+            ],
+            con: 'Kein Tragegriff (aber mit 3 kg leicht greifbar)',
+            details: 'Testsieger-Serie, perfekt für Regal, Sideboard oder Boden.'
+          },
+          {
+            id: 'vt-duux-whisper-3',
+            name: 'Duux Whisper 3',
+            tag: 'Leichter Stand-Purist',
+            highlightTag: false,
+            priceMain: '140 €',
+            priceNote: '',
+            priceValue: 140,
+            matchScore: 90,
+            valueScore: 92,
+            metrics: [
+              { label: 'Ruhe (Schlafzimmer)', value: 10 },
+              { label: 'Leicht & Verstaubar', value: 9.0 },
+              { label: 'Luft-Power', value: 9.0 },
+              { label: 'Design', value: 9.5 }
+            ],
+            pros: [
+              'Nur 3,7 kg leicht für einen vollwertigen Standventilator (73–95 cm)',
+              'Flüsterleise 13 dB + 26 feine Stufen',
+              'Schlichtes Design in Schwarz, Greige oder Weiß'
+            ],
+            con: 'Nicht ganz so kompakt zerlegbar wie ein reines Tischgerät',
+            details: 'Ideal, wenn ihr einen klassischen, ultraleisen Standventilator ohne Schnickschnack wollt.'
+          },
+          {
+            id: 'vt-stadler-leo',
+            name: 'Stadler Form Leo',
+            tag: 'Ultraleicht- & Verstau-Wunder',
+            highlightTag: false,
+            priceMain: '116 €',
+            priceNote: '',
+            priceValue: 116,
+            matchScore: 89,
+            valueScore: 91,
+            metrics: [
+              { label: 'Ruhe (Schlafzimmer)', value: 8.5 },
+              { label: 'Leicht & Verstaubar', value: 10 },
+              { label: 'Luft-Power (3D)', value: 8.5 },
+              { label: 'Design', value: 9.0 }
+            ],
+            pros: [
+              'Winzige 1,71 kg mit integriertem Tragegriff (24 × 33 × 22 cm)',
+              'Echte 3D-Oszillation (bis 8 m), abschaltbare LEDs, kein WLAN',
+              'Im Winter in jeder kleinen Schrankecke verschwunden'
+            ],
+            con: 'Mit 27 dB minimal hörbarer als Duux und nur 4 Stufen',
+            details: 'Magnet-Fernbedienung haftet seitlich am Gehäuse.'
+          },
+          {
+            id: 'vt-stadler-otto-dc',
+            name: 'Stadler Form Otto Bamboo DC (O-013)',
+            tag: 'Naturmaterial-Design-Statement',
+            highlightTag: false,
+            priceMain: '199 €',
+            priceNote: '',
+            priceValue: 199,
+            matchScore: 85,
+            valueScore: 74,
+            metrics: [
+              { label: 'Ruhe (Schlafzimmer)', value: 8.0 },
+              { label: 'Leicht & Verstaubar', value: 9.5 },
+              { label: 'Luft-Power', value: 9.0 },
+              { label: 'Design', value: 10 }
+            ],
+            pros: [
+              'Echter Bambus-Rahmen statt Plastik, nur 2,6 kg leicht & kompakt',
+              'Neuer DC-Motor (8 Stufen, ab 28 dB) mit enormem Luftstrom (bis 3.100 m³/h)',
+              'Komplett ohne WLAN/App'
+            ],
+            con: 'Keine Schwenkfunktion (fester Luftstrahl) und am teuersten',
+            details: 'Beim Kauf zwingend auf die neue DC-Version (O-013, 8 Stufen) achten – das alte 3-Stufen-Modell ist sehr laut.'
+          }
+        ]
+      };
+
+      /* ======================================================================
+         2. STATE & LOCALSTORAGE (GLEICHER KEY, DAMIT BISHERIGE NOTIZEN BLEIBEN)
+         ====================================================================== */
+      const STORAGE_KEY = 'basics_shopping_dashboard_v1';
+
+      const defaultState = {
+        activeTab: 'luftreiniger',
+        wischmoppSubcat: 'Alle',
+        sortBy: {
+          luftreiniger: 'match',
+          wischmopps: 'match',
+          staubsauger: 'match',
+          ventilatoren: 'match'
+        },
+        favorites: {
+          luftreiniger: null,
+          wischmopps: null,
+          staubsauger: null,
+          ventilatoren: null
+        },
+        notes: {
+          luftreiniger: '',
+          wischmopps: '',
+          staubsauger: '',
+          ventilatoren: ''
+        },
+        openDetails: {}
+      };
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          const parsed = JSON.parse(raw);
+          return {
+            activeTab: parsed.activeTab || defaultState.activeTab,
+            wischmoppSubcat: parsed.wischmoppSubcat || 'Alle',
+            sortBy: Object.assign({}, defaultState.sortBy, parsed.sortBy || {}),
+            favorites: Object.assign({}, defaultState.favorites, parsed.favorites || {}),
+            notes: Object.assign({}, defaultState.notes, parsed.notes || {}),
+            openDetails: parsed.openDetails || {}
+          };
+        } catch (err) {
+          return cloneDefault();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          /* Läuft auch bei gesperrtem localStorage im RAM weiter */
+        }
+      }
+
+      let state = loadState();
+      let resetConfirmPending = false;
+      let toastTimer = null;
+
+      /* ======================================================================
+         3. HILFSFUNKTIONEN & KLEINE DOPAMIN-STERNCHEN
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatEuro(num) {
+        return new Intl.NumberFormat('de-DE').format(Math.round(num)) + ' €';
+      }
+
+      function getProductsForCategory(catId) {
+        return BASE_PRODUCTS[catId] || [];
+      }
+
+      function findProduct(catId, prodId) {
+        if (!prodId) return null;
+        return getProductsForCategory(catId).find(function (p) { return p.id === prodId; }) || null;
+      }
+
+      function getSummaryMetrics() {
+        let count = 0;
+        let total = 0;
+        CATEGORIES.forEach(function (cat) {
+          const chosen = findProduct(cat.id, state.favorites[cat.id]);
+          if (chosen) {
+            count += 1;
+            total += Number(chosen.priceValue) || 0;
+          }
+        });
+        return { count: count, total: total };
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2500);
+      }
+
+      /* Mini-Glitzer beim Auswählen eines Favoriten (sanft & schnell) */
+      function spawnSparkles(x, y) {
+        const icons = ['✨', '🌸', '💚', '⭐'];
+        for (let i = 0; i < 6; i++) {
+          const el = document.createElement('span');
+          el.className = 'sparkle-pop';
+          el.textContent = icons[i % icons.length];
+          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+          const dist = 34 + Math.random() * 28;
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+          el.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 14) + 'px');
+          document.body.appendChild(el);
+          setTimeout(function () { el.remove(); }, 760);
+        }
+      }
+
+      /* Zuverlässiges Kopieren per execCommand (auch offline & in iFrames) */
+      function copyTextReliable(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+
+        if (copied) {
+          showToast('✨ Liste kopiert – einfach in den Chat einfügen!');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('✨ Liste kopiert – einfach in den Chat einfügen!');
+          }).catch(function () {
+            showToast('Hinweis: Bitte Text manuell markieren.');
+          });
+        } else {
+          showToast('Hinweis: Kopieren in diesem Browser nicht verfügbar.');
+        }
+      }
+
+      /* Niedliches Buddy-SVG im Körbchen, das je nach Fortschritt (0–4) fröhlicher wird */
+      function getSummaryBuddySvg(count) {
+        if (count === 4) {
+          /* Jubelndes Mochi-Bärchen / Wolke mit Glitzer-Augen */
+          return `
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="34" r="21" fill="#FFFFFF" stroke="#4A3A35" stroke-width="2.8"/>
+              <path d="M21 31C22.5 27.5 26.5 27.5 28 31" stroke="#4A3A35" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M36 31C37.5 27.5 41.5 27.5 43 31" stroke="#4A3A35" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="20.5" cy="36.5" rx="3.4" ry="2" fill="#F8A8BC"/>
+              <ellipse cx="43.5" cy="36.5" rx="3.4" ry="2" fill="#F8A8BC"/>
+              <path d="M27.5 36.5C29 40.5 35 40.5 36.5 36.5" stroke="#4A3A35" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 6L34.2 11.2L39.5 12L35.4 15.5L36.5 20.5L32 17.8L27.5 20.5L28.6 15.5L24.5 12L29.8 11.2L32 6Z" fill="#F7C948" stroke="#4A3A35" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          `;
+        }
+        if (count >= 2) {
+          /* Fröhliches lächelndes Mochi */
+          return `
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="34" r="21" fill="#FFFFFF" stroke="#4A3A35" stroke-width="2.8"/>
+              <circle cx="24.5" cy="31.5" r="2.8" fill="#4A3A35"/>
+              <circle cx="39.5" cy="31.5" r="2.8" fill="#4A3A35"/>
+              <circle cx="23.6" cy="30.5" r="1" fill="#FFFFFF"/>
+              <circle cx="38.6" cy="30.5" r="1" fill="#FFFFFF"/>
+              <ellipse cx="20" cy="36.2" rx="3.2" ry="1.9" fill="#F8A8BC"/>
+              <ellipse cx="44" cy="36.2" rx="3.2" ry="1.9" fill="#F8A8BC"/>
+              <path d="M28.5 35.8C30 38.6 34 38.6 35.5 35.8" stroke="#4A3A35" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 13C32 8.8 36.4 7 39.2 9C37.8 12.2 34.8 13.5 32 13Z" fill="#77BE98" stroke="#4A3A35" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          `;
+        }
+        /* Neugieriges, entspanntes Mochi */
+        return `
+          <svg width="50" height="50" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="34" r="21" fill="#FFFFFF" stroke="#4A3A35" stroke-width="2.8"/>
+            <circle cx="25" cy="32.5" r="2.6" fill="#4A3A35"/>
+            <circle cx="39" cy="32.5" r="2.6" fill="#4A3A35"/>
+            <ellipse cx="20.5" cy="36.5" rx="3" ry="1.7" fill="#F8A8BC"/>
+            <ellipse cx="43.5" cy="36.5" rx="3" ry="1.7" fill="#F8A8BC"/>
+            <path d="M29.5 36.2C30.8 37.6 33.2 37.6 34.5 36.2" stroke="#4A3A35" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      function getCheerMessage(count) {
+        if (count === 0) return 'Noch alles offen – sucht euch ganz in Ruhe das erste Teil aus ☁️';
+        if (count === 1) return 'Juhu, der erste Favorit sitzt schon im Körbchen! 🌱';
+        if (count === 2) return 'Halbzeit, ihr zwei! 2 von 4 sind schon ausgesucht 🌸';
+        if (count === 3) return 'Fast geschafft! Nur noch eine Kategorie fehlt ✨';
+        return 'Alle 4 im Körbchen – Mission gemeistert! Zeit für Tee 🍵✨';
+      }
+
+      /* ======================================================================
+         4. RENDERING: NAVIGATION & UNTERE KÖRBCHEN-LEISTE
+         ====================================================================== */
+      function renderNav() {
+        const nav = document.getElementById('navTabs');
+        const summary = getSummaryMetrics();
+
+        let html = '';
+        CATEGORIES.forEach(function (cat) {
+          const isActive = state.activeTab === cat.id;
+          const hasFav = Boolean(findProduct(cat.id, state.favorites[cat.id]));
+          html += `
+            <button
+              type="button"
+              class="nav-tab ${isActive ? 'active' : ''}"
+              data-tab="${cat.id}"
+              aria-selected="${isActive ? 'true' : 'false'}"
+            >
+              <span>${cat.icon}</span>
+              <span>${escapeHtml(cat.shortLabel)}</span>
+              ${hasFav ? '<span class="tab-heart" title="Favorit gewählt">💚</span>' : ''}
+            </button>
+          `;
+        });
+
+        const isCartActive = state.activeTab === 'auswahl';
+        html += `
+          <button
+            type="button"
+            class="nav-tab nav-tab-cart ${isCartActive ? 'active' : ''}"
+            data-tab="auswahl"
+            aria-selected="${isCartActive ? 'true' : 'false'}"
+          >
+            <span>🛍️</span>
+            <span>Unser Körbchen</span>
+            <span class="tab-count tabular">${summary.count}/4</span>
+          </button>
+        `;
+
+        nav.innerHTML = html;
+      }
+
+      function renderBottomBar() {
+        const summary = getSummaryMetrics();
+        const stampsEl = document.getElementById('bottomStamps');
+        const countEl = document.getElementById('bottomCountText');
+        const budgetEl = document.getElementById('bottomBudgetText');
+        const ctaEl = document.getElementById('bottomJumpBtn');
+
+        stampsEl.innerHTML = CATEGORIES.map(function (cat) {
+          const filled = Boolean(findProduct(cat.id, state.favorites[cat.id]));
+          return `<span class="p-stamp ${filled ? 'filled' : ''}" title="${escapeHtml(cat.shortLabel)}">${filled ? '💚' : '🤍'}</span>`;
+        }).join('');
+
+        countEl.textContent = `${summary.count} von 4 im Körbchen`;
+        budgetEl.textContent = `Zusammen: ${formatEuro(summary.total)}`;
+
+        if (state.activeTab === 'auswahl') {
+          ctaEl.textContent = '📋 Liste kopieren ✨';
+          ctaEl.dataset.action = 'copy';
+        } else {
+          ctaEl.textContent = '🛍️ Körbchen →';
+          ctaEl.dataset.action = 'goto-cart';
+        }
+      }
+
+      /* ======================================================================
+         5. RENDERING: PRODUKTKARTEN & KATEGORIE-ANSICHT
+         ====================================================================== */
+      function sortProducts(list, sortKey) {
+        const copy = list.slice();
+        if (sortKey === 'match') {
+          copy.sort(function (a, b) {
+            return (b.matchScore - a.matchScore) || (b.valueScore - a.valueScore) || (a.priceValue - b.priceValue);
+          });
+        } else if (sortKey === 'value') {
+          copy.sort(function (a, b) {
+            return (b.valueScore - a.valueScore) || (b.matchScore - a.matchScore) || (a.priceValue - b.priceValue);
+          });
+        } else if (sortKey === 'price') {
+          copy.sort(function (a, b) {
+            return (a.priceValue - b.priceValue) || (b.matchScore - a.matchScore);
+          });
+        }
+        return copy;
+      }
+
+      function renderProductCard(catId, product) {
+        const isFav = state.favorites[catId] === product.id;
+        const isDetailsOpen = Boolean(state.openDetails[product.id]);
+
+        const metricsHtml = (product.metrics || []).map(function (m) {
+          const pct = Math.max(0, Math.min(100, (Number(m.value) / 10) * 100));
+          const barClass = m.value >= 8.5 ? '' : (m.value >= 7.5 ? 'mid' : 'low');
+          const valFormatted = String(m.value).replace('.', ',');
+          return `
+            <div class="metric-item">
+              <div class="metric-row">
+                <span class="metric-name">${escapeHtml(m.label)}</span>
+                <span class="metric-val tabular">${valFormatted} / 10</span>
+              </div>
+              <div class="metric-track">
+                <div class="metric-fill ${barClass}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const prosHtml = (product.pros || []).map(function (pro) {
+          return `
+            <li>
+              <span class="pro-icon" aria-hidden="true">✅</span>
+              <span>${escapeHtml(pro)}</span>
+            </li>
+          `;
+        }).join('');
+
+        const subcatBadge = (catId === 'wischmopps' && product.subcategory)
+          ? `<span class="subcat-pill">${escapeHtml(product.subcategory)}</span>`
+          : '';
+
+        return `
+          <article class="product-card ${isFav ? 'is-favorite' : ''}">
+            <div class="card-badges">
+              <span class="tag-pill ${product.highlightTag ? 'tag-highlight' : ''}">
+                ${product.highlightTag ? '⭐ ' : ''}${escapeHtml(product.tag)}
+              </span>
+              ${subcatBadge}
+              ${isFav ? '<span class="fav-chip">💚 Im Körbchen</span>' : ''}
+            </div>
+
+            <div class="card-header">
+              <h3 class="card-name">${escapeHtml(product.name)}</h3>
+              <div class="price-box">
+                <div class="price-main tabular">${escapeHtml(product.priceMain)}</div>
+                ${product.priceNote ? `<div class="price-note">${escapeHtml(product.priceNote)}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="scores-row">
+              <div class="score-tile score-match">
+                <div class="score-top">
+                  <span class="score-label">💚 Passt zu uns</span>
+                  <span class="score-num tabular">${product.matchScore}<span class="score-max">/100</span></span>
+                </div>
+                <div class="score-mini-track">
+                  <div class="score-mini-fill" style="width: ${product.matchScore}%"></div>
+                </div>
+              </div>
+              <div class="score-tile score-value">
+                <div class="score-top">
+                  <span class="score-label">💎 Preis-Leistung</span>
+                  <span class="score-num tabular">${product.valueScore}<span class="score-max">/100</span></span>
+                </div>
+                <div class="score-mini-track">
+                  <div class="score-mini-fill" style="width: ${product.valueScore}%"></div>
+                </div>
+              </div>
+            </div>
+
+            ${metricsHtml ? `<div class="metrics-list">${metricsHtml}</div>` : ''}
+
+            <ul class="pros-list">${prosHtml}</ul>
+
+            <div class="con-box">
+              <span aria-hidden="true">⚠️</span>
+              <div><span class="con-label">Kleiner Haken:</span> ${escapeHtml(product.con)}</div>
+            </div>
+
+            <div class="details-wrap">
+              <button
+                type="button"
+                class="details-toggle"
+                data-toggle-details="${product.id}"
+                aria-expanded="${isDetailsOpen ? 'true' : 'false'}"
+              >
+                <span>${isDetailsOpen ? '🐾 Details & Folgekosten zuklappen' : '🐾 Mehr Infos & Folgekosten ansehen'}</span>
+                <span class="details-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="details-body ${isDetailsOpen ? 'open' : ''}" id="details-${product.id}">
+                ${escapeHtml(product.details)}
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button
+                type="button"
+                class="fav-btn ${isFav ? 'selected' : ''}"
+                data-fav-cat="${catId}"
+                data-fav-id="${product.id}"
+              >
+                ${isFav ? '💚 Ist im Körbchen! (tippen zum Entfernen)' : '♡ In unser Körbchen legen'}
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCategoryView(cat) {
+        const allItems = getProductsForCategory(cat.id);
+        let visibleItems = allItems;
+
+        if (cat.id === 'wischmopps' && state.wischmoppSubcat !== 'Alle') {
+          visibleItems = allItems.filter(function (p) {
+            return p.subcategory === state.wischmoppSubcat;
+          });
+        }
+
+        const currentSort = state.sortBy[cat.id] || 'match';
+        const sortedItems = sortProducts(visibleItems, currentSort);
+
+        let subcatHtml = '';
+        if (cat.subcategories) {
+          subcatHtml = `
+            <div class="control-row" role="group" aria-label="Wischmopp-Art">
+              <span class="control-label">Art:</span>
+              ${cat.subcategories.map(function (sub) {
+                const count = sub === 'Alle'
+                  ? allItems.length
+                  : allItems.filter(function (p) { return p.subcategory === sub; }).length;
+                const active = state.wischmoppSubcat === sub;
+                return `
+                  <button type="button" class="pill-btn ${active ? 'active-sakura' : ''}" data-subcat="${escapeHtml(sub)}">
+                    ${escapeHtml(sub)} (${count})
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const sortHtml = `
+          <div class="controls-panel">
+            ${subcatHtml}
+            <div class="control-row" role="group" aria-label="Sortieren">
+              <span class="control-label">Sortieren:</span>
+              <button type="button" class="pill-btn ${currentSort === 'match' ? 'active' : ''}" data-sort-cat="${cat.id}" data-sort-key="match">
+                💚 Passt am besten
+              </button>
+              <button type="button" class="pill-btn ${currentSort === 'value' ? 'active-sky' : ''}" data-sort-cat="${cat.id}" data-sort-key="value">
+                💎 Preis-Leistung
+              </button>
+              <button type="button" class="pill-btn ${currentSort === 'price' ? 'active-sakura' : ''}" data-sort-cat="${cat.id}" data-sort-key="price">
+                🪙 Günstig zuerst
+              </button>
+            </div>
+          </div>
+        `;
+
+        const cardsHtml = sortedItems.map(function (p) {
+          return renderProductCard(cat.id, p);
+        }).join('');
+
+        return `
+          <section class="category-banner">
+            <div class="cat-mascot-icon" aria-hidden="true">${cat.icon}</div>
+            <div>
+              <h2 class="category-title">${escapeHtml(cat.title)}</h2>
+              <p class="category-sub">${escapeHtml(cat.subtitle)}</p>
+            </div>
+          </section>
+          ${sortHtml}
+          <section class="product-grid">${cardsHtml}</section>
+        `;
+      }
+
+      /* ======================================================================
+         6. RENDERING: TAB "UNSER KÖRBCHEN & FAZIT"
+         ====================================================================== */
+      function renderSummaryView() {
+        const summary = getSummaryMetrics();
+
+        const cardsHtml = CATEGORIES.map(function (cat) {
+          const chosen = findProduct(cat.id, state.favorites[cat.id]);
+          const noteVal = state.notes[cat.id] || '';
+
+          let pickedBlock = '';
+          if (chosen) {
+            pickedBlock = `
+              <div class="summary-picked-box">
+                <div class="summary-picked-top">
+                  <div>
+                    <div class="summary-picked-name">${escapeHtml(chosen.name)}</div>
+                    <div style="font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px;">
+                      ⭐ ${escapeHtml(chosen.tag)}${chosen.priceNote ? ' · ' + escapeHtml(chosen.priceNote) : ''}
+                    </div>
+                  </div>
+                  <div class="summary-picked-price tabular">${formatEuro(chosen.priceValue)}</div>
+                </div>
+                <div class="summary-picked-meta tabular">
+                  <span>💚 Passt zu uns: <strong>${chosen.matchScore}/100</strong></span>
+                  <span>💎 Preis-Leistung: <strong>${chosen.valueScore}/100</strong></span>
+                </div>
+                <div class="card-mini-actions">
+                  <button type="button" class="link-btn" data-jump-cat="${cat.id}">🔄 Tauschen</button>
+                  <button type="button" class="link-btn link-btn-danger" data-clear-fav="${cat.id}">Rausnehmen</button>
+                </div>
+              </div>
+            `;
+          } else {
+            pickedBlock = `
+              <div class="summary-empty-box">
+                <span>Hier ist noch ein Plätzchen frei ✨</span>
+                <button type="button" class="btn-secondary" data-jump-cat="${cat.id}">Stöbern →</button>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="summary-card">
+              <div class="summary-cat-head">
+                <h3 class="summary-cat-title">${cat.icon} ${escapeHtml(cat.shortLabel)}</h3>
+                <span class="status-badge ${chosen ? 'done' : 'open'}">
+                  ${chosen ? '💚 Ausgewählt' : 'Noch offen'}
+                </span>
+              </div>
+
+              ${pickedBlock}
+
+              <div>
+                <div class="note-label-row">
+                  <label for="note-${cat.id}">💌 Eure kleinen Notizen</label>
+                  <span class="note-saved-hint" id="saved-${cat.id}">✓ Gemerkt!</span>
+                </div>
+                <textarea
+                  class="note-textarea"
+                  id="note-${cat.id}"
+                  data-note-cat="${cat.id}"
+                  placeholder="z. B. Farbe aussuchen, Ersatz-Mopps mitbestellen, Angebot merken…"
+                >${escapeHtml(noteVal)}</textarea>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const resetControl = resetConfirmPending
+          ? `
+            <div class="reset-confirm-inline">
+              <span>Wirklich alles leeren?</span>
+              <button type="button" class="btn-secondary" id="confirmResetYes" style="min-height: 30px; padding: 4px 10px;">Ja</button>
+              <button type="button" class="btn-secondary" id="confirmResetNo" style="min-height: 30px; padding: 4px 10px;">Lieber nicht</button>
+            </div>
+          `
+          : `<button type="button" class="btn-secondary" id="triggerResetBtn">↺ Körbchen leeren</button>`;
+
+        return `
+          <section class="summary-hero">
+            <div class="summary-hero-left">
+              <div class="summary-buddy" aria-hidden="true">${getSummaryBuddySvg(summary.count)}</div>
+              <div>
+                <div class="budget-label">🛍️ Unser gemeinsames Körbchen</div>
+                <div class="budget-total tabular">${formatEuro(summary.total)}</div>
+                <div class="budget-cheer">${escapeHtml(getCheerMessage(summary.count))}</div>
+              </div>
+            </div>
+            <div class="summary-actions">
+              <button type="button" class="btn-primary" id="copySummaryBtn">📋 Liste als Text kopieren ✨</button>
+              ${resetControl}
+            </div>
+          </section>
+
+          <section class="summary-grid">${cardsHtml}</section>
+        `;
+      }
+
+      /* ======================================================================
+         7. TEXT-EXPORT FÜR WHATSAPP / NOTIZEN
+         ====================================================================== */
+      function buildExportText() {
+        const summary = getSummaryMetrics();
+        const lines = [
+          '🌸 UNSER WOHNUNGS-KÖRBCHEN (Basics sauber lösen)',
+          `Ausgewählt: ${summary.count} von 4 | Gesamtbudget: ${formatEuro(summary.total)}`,
+          ''
+        ];
+
+        CATEGORIES.forEach(function (cat) {
+          const chosen = findProduct(cat.id, state.favorites[cat.id]);
+          const note = (state.notes[cat.id] || '').trim();
+          lines.push(`${cat.icon} ${cat.shortLabel}:`);
+          if (chosen) {
+            const extra = chosen.priceNote ? ` (${chosen.priceNote})` : '';
+            lines.push(`  💚 ${chosen.name} – ${formatEuro(chosen.priceValue)}${extra}`);
+            lines.push(`     Passt zu uns: ${chosen.matchScore}/100 | Preis-Leistung: ${chosen.valueScore}/100`);
+          } else {
+            lines.push('  ☁️ Noch offen');
+          }
+          if (note) {
+            lines.push(`  💌 Notiz: ${note}`);
+          }
+          lines.push('');
+        });
+
+        return lines.join('\n').trim();
+      }
+
+      /* ======================================================================
+         8. HAUPT-RENDERER & INTERAKTIONEN
+         ====================================================================== */
+      function renderApp() {
+        renderNav();
+        renderBottomBar();
+
+        const main = document.getElementById('mainContent');
+        if (state.activeTab === 'auswahl') {
+          main.innerHTML = renderSummaryView();
+        } else {
+          const cat = CATEGORIES.find(function (c) { return c.id === state.activeTab; }) || CATEGORIES[0];
+          main.innerHTML = renderCategoryView(cat);
+        }
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        resetConfirmPending = false;
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.addEventListener('click', function (e) {
+        /* Top-Tab */
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          switchTab(tabBtn.dataset.tab);
+          return;
+        }
+
+        /* Sprung aus dem Körbchen */
+        const jumpBtn = e.target.closest('[data-jump-cat]');
+        if (jumpBtn) {
+          switchTab(jumpBtn.dataset.jumpCat);
+          return;
+        }
+
+        /* Wischmopp-Unterkategorie */
+        const subBtn = e.target.closest('[data-subcat]');
+        if (subBtn) {
+          state.wischmoppSubcat = subBtn.dataset.subcat;
+          saveState();
+          renderApp();
+          return;
+        }
+
+        /* Sortierung */
+        const sortBtn = e.target.closest('[data-sort-cat]');
+        if (sortBtn) {
+          state.sortBy[sortBtn.dataset.sortCat] = sortBtn.dataset.sortKey;
+          saveState();
+          renderApp();
+          return;
+        }
+
+        /* Details auf-/zuklappen */
+        const detailsBtn = e.target.closest('[data-toggle-details]');
+        if (detailsBtn) {
+          const id = detailsBtn.dataset.toggleDetails;
+          const next = !state.openDetails[id];
+          state.openDetails[id] = next;
+          saveState();
+
+          detailsBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+          detailsBtn.querySelector('span').textContent = next
+            ? '🐾 Details & Folgekosten zuklappen'
+            : '🐾 Mehr Infos & Folgekosten ansehen';
+          const body = document.getElementById('details-' + id);
+          if (body) body.classList.toggle('open', next);
+          return;
+        }
+
+        /* Favorit ins Körbchen legen / rausnehmen */
+        const favBtn = e.target.closest('[data-fav-cat]');
+        if (favBtn) {
+          const catId = favBtn.dataset.favCat;
+          const prodId = favBtn.dataset.favId;
+          const wasSelected = state.favorites[catId] === prodId;
+          state.favorites[catId] = wasSelected ? null : prodId;
+          saveState();
+
+          if (!wasSelected) {
+            const rect = favBtn.getBoundingClientRect();
+            const cx = e.clientX || (rect.left + rect.width / 2);
+            const cy = e.clientY || (rect.top + rect.height / 2);
+            spawnSparkles(cx, cy);
+          }
+
+          renderApp();
+
+          const prod = findProduct(catId, prodId);
+          if (!wasSelected && prod) {
+            const totalPicked = getSummaryMetrics().count;
+            if (totalPicked === 4) {
+              showToast('🎉 Alle 4 im Körbchen! Schaut euch euer Fazit an ✨');
+            } else {
+              showToast(`💚 ${prod.name} liegt jetzt im Körbchen!`);
+            }
+          } else {
+            showToast('☁️ Wieder aus dem Körbchen genommen');
+          }
+          return;
+        }
+
+        /* Favorit im Körbchen entfernen */
+        const clearFavBtn = e.target.closest('[data-clear-fav]');
+        if (clearFavBtn) {
+          state.favorites[clearFavBtn.dataset.clearFav] = null;
+          saveState();
+          renderApp();
+          showToast('☁️ Platz im Körbchen wieder frei');
+          return;
+        }
+
+        /* Auswahl kopieren */
+        if (e.target.closest('#copySummaryBtn')) {
+          copyTextReliable(buildExportText());
+          return;
+        }
+
+        /* Körbchen leeren (sanft zweistufig ohne confirm()) */
+        if (e.target.closest('#triggerResetBtn')) {
+          resetConfirmPending = true;
+          renderApp();
+          return;
+        }
+        if (e.target.closest('#confirmResetNo')) {
+          resetConfirmPending = false;
+          renderApp();
+          return;
+        }
+        if (e.target.closest('#confirmResetYes')) {
+          state.favorites = { luftreiniger: null, wischmopps: null, staubsauger: null, ventilatoren: null };
+          state.notes = { luftreiniger: '', wischmopps: '', staubsauger: '', ventilatoren: '' };
+          resetConfirmPending = false;
+          saveState();
+          renderApp();
+          showToast('🌸 Alles geleert – frischer Start!');
+          return;
+        }
+
+        /* Untere Sticky-Leiste */
+        if (e.target.closest('#bottomSummaryTrigger')) {
+          switchTab('auswahl');
+          return;
+        }
+        const bottomBtn = e.target.closest('#bottomJumpBtn');
+        if (bottomBtn) {
+          if (bottomBtn.dataset.action === 'copy') {
+            copyTextReliable(buildExportText());
+          } else {
+            switchTab('auswahl');
+          }
+        }
+      });
+
+      /* Notizen direkt beim Tippen speichern */
+      const savedTimers = {};
+      document.addEventListener('input', function (e) {
+        const ta = e.target.closest('[data-note-cat]');
+        if (!ta) return;
+        const catId = ta.dataset.noteCat;
+        state.notes[catId] = ta.value;
+        saveState();
+
+        const hint = document.getElementById('saved-' + catId);
+        if (hint) {
+          hint.classList.add('visible');
+          clearTimeout(savedTimers[catId]);
+          savedTimers[catId] = setTimeout(function () {
+            hint.classList.remove('visible');
+          }, 1400);
+        }
+      });
+
+      /* Los geht's! */
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
